@@ -1,0 +1,14 @@
+# Build & Release artifacts
+build/
+dist/
+release/
+*.spec
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs & local runtime data
+*.log
+GingerTracker_data/
