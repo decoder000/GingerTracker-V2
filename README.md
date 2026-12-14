@@ -1,4 +1,16 @@
 # GingerTracker V2
+## Credits & Attribution
+
+This project is based on the original **Ginger Production Counter** developed by **Sadman Sakib Fahim**. All core telemetry tracking concepts—including Ginger ID detection, project parsing, cutoff analytics, and task-status tracking (`New`, `Reported`, `Pushback`, `Reviewed`)—originated from his work.
+
+## What Changed in GingerTracker V2
+
+- **Complete UI & Theme Overhaul:** Redesigned the floating overlay and full dashboard with a pure dark/light theme toggle, minimalist Windows-native typography (`Segoe UI Variable` / `Cascadia Mono`), hairline borders, and a decluttered header (removed duplicate window controls).
+- **4x Supersampled Vector Icons:** Replaced legacy symbols and raw Tkinter shapes with an in-memory Pillow icon renderer (`icon_factory.py`) and a custom multi-resolution `.ico` for crisp high-DPI rendering.
+- **Zero-Stutter Window Dragging & High-Polling-Rate Support:** Replaced laggy raw `<B1-Motion>` geometry loops with coalesced frame-paced dragging, removed per-pixel `pynput` mouse-move hooks in favor of lightweight Win32 `GetLastInputInfo` polling, and added dynamic monitor DPI/refresh-rate scaling (`display_adapter.py`).
+- **Dashboard Performance & Pagination:** Added 50-row pagination (`Prev` / `Next`) to the History view, cached cutoff analytics to eliminate header date-badge flicker, and offloaded disk I/O, log scanning, and `psutil` process checks to daemon background threads.
+- **Instant Cold-Start Rendering:** Fixed startup GIL contention and text pop-in by fast-forwarding older already-ingested log offsets, flushing the initial paint before launching background workers, and yielding between log files.
+- **Packaging & Distribution:** Built an optimized standalone portable executable (`GingerTracker-V2-Portable.exe`) and a clean Inno Setup Windows installer (`GingerTracker-V2-Setup.exe`).
 
 A fast, minimalist Windows telemetry & map-submission tracker for Ginger GIS sessions.
 
